@@ -88,8 +88,8 @@ public final class XfscNatsEventListener implements EventListenerProvider {
 
         // Copy user attributes before transaction completion.
         // Do not query the user after commit.
-        String data = "{\"realmId\":\""
-                + json(event.getRealmId())
+                String data = "{\"realmId\":\""
+                        + json(session.realms().getRealm(event.getRealmId()).getName())
                 + "\",\"userId\":\""
                 + json(event.getUserId())
                 + "\""
